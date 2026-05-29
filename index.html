@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddle Generator!</title>
+</head>
+<body>
+    <div>
+        <h1>Riddle Generator!</h1>
+        <button id="funny">Funny</button>
+        <button id="math">Math</button>
+        <button id="logic">Logic</button>
+        <button id="mystery">Mystery</button>
+        <button id="science">Science</button> 
+    </div>
+    <div>
+        <h1 id="name"></h1>
+        <p id="riddle"></p>
+        <button id="answerButton"></button>
+        <p id="answer"></p>
+    </div>
+    <script>
+        function Riddle(){
+            const funnyButton = document.getElementById("funny")
+            const mathButton = document.getElementById("math")
+            const logicButton = document.getElementById("logic")
+            const mysteryButton = document.getElementById("mystery")
+            const scienceButton = document.getElementById("science")
+            const answerButton = document.getElementById("answerButton")
+            funnyButton.addEventListener("click", () => {
+               fetch(
+                "https://riddles-api-eight.vercel.app/funny"
+                )
+                .then((res) => res.json())
+                .then((res) => {
+                  document.getElementById("answer").innerHTML = ""
+                  document.getElementById("name").innerHTML = "Funny"
+                  document.getElementById("riddle").innerHTML = res.riddle
+                  answerButton.innerHTML = "Show answer" 
+                  answerButton.addEventListener("click", () => {
+                    document.getElementById("answer").innerHTML = res.answer
+                  })
+                });
+            })
+            mathButton.addEventListener("click", () => {
+                fetch(
+                "https://riddles-api-eight.vercel.app/math"
+                )
+                .then((res) => res.json())
+                .then((res) => {
+                  document.getElementById("answer").innerHTML = ""
+                  document.getElementById("name").innerHTML = "Math"
+                  document.getElementById("riddle").innerHTML = res.riddle
+                  answerButton.innerHTML = "Show answer"
+                  answerButton.addEventListener("click", () => {
+                    document.getElementById("answer").innerHTML = res.answer
+                  })
+                });
+            })
+            logicButton.addEventListener("click", () => {
+                fetch(
+                "https://riddles-api-eight.vercel.app/logic"
+                )
+                .then((res) => res.json())
+                .then((res) => {
+                  document.getElementById("answer").innerHTML = ""
+                  document.getElementById("name").innerHTML = "Logic"
+                  document.getElementById("riddle").innerHTML = res.riddle
+                  answerButton.innerHTML = "Show answer"
+                  answerButton.addEventListener("click", () => {
+                    document.getElementById("answer").innerHTML = res.answer
+                  })
+                });
+            })
+            mysteryButton.addEventListener("click", () => {
+                fetch(
+                "https://riddles-api-eight.vercel.app/mystery"
+                )
+                .then((res) => res.json())
+                .then((res) => {
+                  document.getElementById("answer").innerHTML = ""
+                  document.getElementById("name").innerHTML = "Mystery"
+                  document.getElementById("riddle").innerHTML = res.riddle
+                  answerButton.innerHTML = "Show answer"
+                  answerButton.addEventListener("click", () => {
+                    document.getElementById("answer").innerHTML = res.answer
+                  })
+                });
+            })
+            scienceButton.addEventListener("click", () => {
+                fetch(
+                "https://riddles-api-eight.vercel.app/science"
+                )
+                .then((res) => res.json())
+                .then((res) => {
+                  document.getElementById("answer").innerHTML = ""
+                  document.getElementById("name").innerHTML = "Science"
+                  document.getElementById("riddle").innerHTML = res.riddle
+                  answerButton.innerHTML = "Show answer"
+                  answerButton.addEventListener("click", () => {
+                    document.getElementById("answer").innerHTML = res.answer
+                  })
+                });
+            })
+        }
+        Riddle()
+    </script>
+</body>
+</html>
